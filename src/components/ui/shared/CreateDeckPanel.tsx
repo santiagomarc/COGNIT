@@ -1,6 +1,5 @@
 'use client';
 
-import { Kbd } from '@/components/ui/Kbd';
 import { requestOpenCreateDeck } from '@/lib/dashboard-events';
 
 /**

@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import { Button } from '@/components/ui/button';
-import { Kbd } from '@/components/ui/Kbd';
 import type { ForecastDay } from '@/lib/dashboard-forecast';
 import { pageShortcutBlocked } from '@/lib/hotkeys';
 
