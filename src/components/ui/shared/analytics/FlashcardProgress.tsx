@@ -72,7 +72,7 @@ export function FlashcardProgress({
     >
       <h2
         id="progress-heading"
-        className="font-serif text-[22px] leading-none text-ink"
+        className="type-h3 font-semibold leading-tight text-ink"
       >
         Flashcard Progress
       </h2>
@@ -178,11 +178,11 @@ export function FlashcardProgress({
                   aria-hidden="true"
                 />
 
-                <span className="min-w-0 flex-1 text-[11px] font-medium leading-tight text-ink">
+                <span className="min-w-0 flex-1 text-xs font-medium leading-tight text-ink">
                   {segment.label}
                 </span>
 
-                <span className="shrink-0 text-right text-[11px] tnum text-ink">
+                <span className="shrink-0 text-right text-xs tnum text-ink">
                   <span className="font-semibold">
                     {segment.cards}
                   </span>

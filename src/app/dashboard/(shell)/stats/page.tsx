@@ -183,7 +183,7 @@ function StatisticsHeader() {
       </svg>
 
       <div className="max-w-[560px]">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-dim">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-dim">
           Learning Analytics
         </p>
 
@@ -350,7 +350,7 @@ function LearningSnapshot({
               <span className="block">Snapshot</span>
             </h2>
 
-            <p className="mt-1.5 text-[11px] leading-snug text-ink-dim">
+            <p className="mt-1.5 text-xs leading-snug text-ink-dim">
               A quick look at your current
               study performance.
             </p>
@@ -377,7 +377,7 @@ function LearningSnapshot({
             />
 
             <p
-              className="font-mono text-[30px] font-semibold leading-none tracking-[-0.04em] tnum"
+              className="font-mono text-3xl font-semibold leading-none tracking-[-0.04em] tnum"
               style={{
                 color: metric.accent
                   ? 'var(--state-due)'
@@ -407,7 +407,7 @@ function LearningSnapshot({
                 </span>
 
                 <span
-                  className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 hidden w-[170px] -translate-x-1/2 rounded-[8px] border border-border bg-surface px-3 py-2 text-left text-[11px] font-normal leading-relaxed text-ink shadow-sm group-hover:block group-focus-within:block"
+                  className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 hidden w-[170px] -translate-x-1/2 rounded-[8px] border border-border bg-surface px-3 py-2 text-left text-xs font-normal leading-relaxed text-ink shadow-sm group-hover:block group-focus-within:block"
                   aria-hidden="true"
                 >
                   {metric.description}
@@ -559,7 +559,7 @@ function CompactActivityHeatmap({
           {monthLabels.map((label, index) => (
             <span
               key={index}
-              className="text-[9px] leading-none text-ink-dim"
+              className="text-xs leading-none text-ink-dim"
             >
               {label}
             </span>
@@ -574,7 +574,7 @@ function CompactActivityHeatmap({
             (label, index) => (
               <span
                 key={index}
-                className="flex items-center text-[9px] leading-none text-ink-dimmer"
+                className="flex items-center text-xs leading-none text-ink-dimmer"
               >
                 {label}
               </span>
@@ -622,7 +622,7 @@ function CompactActivityHeatmap({
 
       {/* Compact activity legend */}
       <div className="mt-1.5 flex items-center justify-end gap-1">
-        <span className="text-[9px] text-ink-dimmer">
+        <span className="text-xs text-ink-dimmer">
           Less
         </span>
 
@@ -637,7 +637,7 @@ function CompactActivityHeatmap({
           />
         ))}
 
-        <span className="text-[9px] text-ink-dimmer">
+        <span className="text-xs text-ink-dimmer">
           More
         </span>
       </div>
@@ -673,7 +673,7 @@ function StudyActivity({
           Study Activity
         </h2>
 
-        <span className="rounded-[7px] border border-border px-2 py-0.5 text-[10px] text-ink-dim">
+        <span className="rounded-[7px] border border-border px-2 py-0.5 text-xs text-ink-dim">
           Past 90 days
         </span>
       </div>
@@ -686,21 +686,21 @@ function StudyActivity({
       <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
         <div className="flex w-[108px] shrink-0 flex-col gap-3">
           <div>
-            <p className="font-mono text-[22px] font-semibold leading-none tnum text-ink">
+            <p className="font-mono text-xl font-semibold leading-none tnum text-ink">
               {reviews}
             </p>
 
-            <p className="mt-0.5 text-[10px] leading-snug text-ink-dim">
+            <p className="mt-0.5 text-xs leading-snug text-ink-dim">
               Reviews completed
             </p>
           </div>
 
           <div>
-            <p className="font-mono text-[22px] font-semibold leading-none tnum text-ink">
+            <p className="font-mono text-xl font-semibold leading-none tnum text-ink">
               {formatReviewTime(minutes)}
             </p>
 
-            <p className="mt-0.5 text-[10px] leading-snug text-ink-dim">
+            <p className="mt-0.5 text-xs leading-snug text-ink-dim">
               Recorded review time
             </p>
           </div>
@@ -955,7 +955,7 @@ export default async function StatsPage() {
               topics={snapshot.topic_mastery}
             />
 
-            <p className="text-[10px] text-ink-dimmer">
+            <p className="text-xs text-ink-dimmer">
               Analytics dates use UTC. Gaps in the
               performance chart indicate weeks without
               eligible review results.

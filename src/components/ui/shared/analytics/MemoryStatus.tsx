@@ -103,11 +103,11 @@ export function MemoryStatus({
                   aria-hidden="true"
                 />
 
-                <span className="text-[11px] font-medium text-ink">
+                <span className="text-xs font-medium text-ink">
                   Cards at risk
                 </span>
 
-                <span className="text-[11px] tnum text-ink-dim">
+                <span className="text-xs tnum text-ink-dim">
                   {atRisk} ({riskPercentage}%)
                 </span>
               </div>
@@ -121,11 +121,11 @@ export function MemoryStatus({
                   aria-hidden="true"
                 />
 
-                <span className="text-[11px] font-medium text-ink">
+                <span className="text-xs font-medium text-ink">
                   Holding well
                 </span>
 
-                <span className="text-[11px] tnum text-ink-dim">
+                <span className="text-xs tnum text-ink-dim">
                   {holding} ({holdingPercentage}%)
                 </span>
               </div>
@@ -134,11 +134,11 @@ export function MemoryStatus({
 
           {/* Right: reviewed-card count and action */}
           <div className="flex min-w-0 flex-col items-start border-l border-border pl-3">
-            <p className="font-mono text-[24px] font-semibold leading-none tnum text-ink">
+            <p className="font-mono text-2xl font-semibold leading-none tnum text-ink">
               {total}
             </p>
 
-            <p className="mt-1 text-[11px] text-ink-dim">
+            <p className="mt-1 text-xs text-ink-dim">
               Reviewed flashcards with estimates
             </p>
 
@@ -147,7 +147,7 @@ export function MemoryStatus({
                 asChild
                 variant="ghost"
                 size="sm"
-                className="mt-2 h-auto min-h-8 w-full justify-between gap-1 rounded-[10px] border border-[#B7410E]/15 bg-[#B7410E]/10 px-2 py-1.5 text-[11px] font-semibold text-[var(--state-due)] hover:border-[#B7410E] hover:bg-[#B7410E] hover:text-white"
+                className="mt-2 h-auto min-h-8 w-full justify-between gap-1 rounded-[10px] border border-[#B7410E]/15 bg-[#B7410E]/10 px-2 py-1.5 text-xs font-semibold text-[var(--state-due)] hover:border-[#B7410E] hover:bg-[#B7410E] hover:text-white"
               >
                 <Link href={recommendedHref}>
                   <span className="whitespace-normal leading-tight">

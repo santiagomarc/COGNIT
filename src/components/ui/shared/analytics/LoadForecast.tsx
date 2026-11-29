@@ -139,8 +139,8 @@ export function LoadForecast({
               onClick={() => setRange(option)}
               className={
                 range === option
-                  ? 'h-auto min-h-7 rounded-[8px] border border-[#B7410E]/15 bg-[#B7410E]/10 px-2.5 py-1.5 text-[11px] font-semibold leading-none text-[var(--state-due)] aria-pressed:bg-[#B7410E]/10'
-                  : 'h-auto min-h-7 rounded-[8px] border border-border px-2.5 py-1.5 text-[11px] font-medium leading-none text-ink-dim hover:text-ink'
+                  ? 'h-auto min-h-7 rounded-[8px] border border-[#B7410E]/15 bg-[#B7410E]/10 px-2.5 py-1.5 text-xs font-semibold leading-none text-[var(--state-due)] aria-pressed:bg-[#B7410E]/10'
+                  : 'h-auto min-h-7 rounded-[8px] border border-border px-2.5 py-1.5 text-xs font-medium leading-none text-ink-dim hover:text-ink'
               }
             >
               Next {option} days
@@ -305,11 +305,11 @@ export function LoadForecast({
           aria-live="polite"
         >
           <div>
-            <p className="text-[11px] text-ink-dim">
+            <p className="text-xs text-ink-dim">
               Total scheduled
             </p>
 
-            <p className="mt-1 font-mono text-[20px] font-semibold leading-tight tnum text-ink">
+            <p className="mt-1 font-mono text-xl font-semibold leading-tight tnum text-ink">
               {total} {total === 1 ? 'card' : 'cards'}
             </p>
           </div>
@@ -317,7 +317,7 @@ export function LoadForecast({
           <div className="hidden h-px w-8 bg-[var(--border)] sm:block" />
 
           <div>
-            <p className="text-[11px] text-ink-dim">
+            <p className="text-xs text-ink-dim">
               Busiest day
             </p>
 
@@ -330,7 +330,7 @@ export function LoadForecast({
         </div>
       </div>
 
-      <p className="mt-1 text-[11px] text-ink-dimmer">
+      <p className="mt-1 text-xs text-ink-dimmer">
         Future reviews only; excludes today and overdue cards.
         {range === 30 ? ' Scroll to view all dates.' : ''}
       </p>
