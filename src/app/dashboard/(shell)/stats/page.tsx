@@ -721,7 +721,20 @@ function StudyActivity({
    MAIN STATISTICS PAGE
    ========================================= */
 
-export default async function StatsPage() {
+export default async function StatsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    topicPage?: string | string[];
+  }>;
+}) {
+  const params = await searchParams;
+
+  const requestedPage = Array.isArray(params.topicPage)
+    ? params.topicPage[0]
+    : params.topicPage;
+
+  const topicPage = Number(requestedPage ?? '1');
   const [supabase, user] = await Promise.all([
     getRequestClient(),
     getSessionUser(),
@@ -953,6 +966,7 @@ export default async function StatsPage() {
             {/* ROW 3: Existing Topic Mastery */}
             <TopicHeatmap
               topics={snapshot.topic_mastery}
+              page={topicPage}
             />
 
             <p className="text-xs text-ink-dimmer">

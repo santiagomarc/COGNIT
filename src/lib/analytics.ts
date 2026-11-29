@@ -122,11 +122,7 @@ export function loadSeries(load: AnalyticsSnapshot['load_30d'], from: Date): { d
 }
 
 /** The tone a topic row takes: hue only where the number IS a state (§2.2). */
-export function topicTone(topic: TopicMastery): 'mastered' | 'lapsed' | 'ink' {
-  if ((topic.lapse_rate ?? 0) >= 0.3) return 'lapsed';
-  if (topic.mastered_share >= 0.7) return 'mastered';
-  return 'ink';
-}
+export { topicTone } from './topic-tone';
 
 export function intervalBands(snapshot: Pick<AnalyticsSnapshot, 'intervals'>): { band: IntervalBand; cards: number; share: number }[] {
   const byBand = new Map(snapshot.intervals.map((row) => [row.band, row.cards]));

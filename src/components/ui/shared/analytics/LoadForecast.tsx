@@ -1,8 +1,4 @@
-'use client';
-
-import { useState } from 'react';
-
-import { Button } from '@/components/ui/button';
+import { ForecastRange } from './ForecastRange';
 import { ChartDataTable } from '@/components/ui/shared/analytics/ChartDataTable';
 import type { loadSeries } from '@/lib/analytics';
 
@@ -46,12 +42,13 @@ function tickStep(peak: number) {
   return Math.max(1, step * magnitude);
 }
 
-export function LoadForecast({
+function ForecastChart({
   days,
+  range,
 }: {
   days: Day[];
+  range: Range;
 }) {
-  const [range, setRange] = useState<Range>(7);
 
   const visibleDays = days.slice(0, range);
 
@@ -108,47 +105,6 @@ export function LoadForecast({
 
   return (
     <div>
-      {/* Heading and date-range controls */}
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div>
-          <h2
-            id="load-heading"
-            className="type-h3 font-semibold leading-tight text-ink"
-          >
-            Upcoming Reviews
-          </h2>
-
-          <p className="mt-1 text-xs text-ink-dim">
-            See how many flashcards are scheduled
-            for review.
-          </p>
-        </div>
-
-        <div
-          className="flex items-center gap-1"
-          role="group"
-          aria-label="Review forecast range"
-        >
-          {([7, 30] as const).map((option) => (
-            <Button
-              key={option}
-              type="button"
-              variant="ghost"
-              size="sm"
-              aria-pressed={range === option}
-              onClick={() => setRange(option)}
-              className={
-                range === option
-                  ? 'h-auto min-h-7 rounded-[8px] border border-[#B7410E]/15 bg-[#B7410E]/10 px-2.5 py-1.5 text-xs font-semibold leading-none text-[var(--state-due)] aria-pressed:bg-[#B7410E]/10'
-                  : 'h-auto min-h-7 rounded-[8px] border border-border px-2.5 py-1.5 text-xs font-medium leading-none text-ink-dim hover:text-ink'
-              }
-            >
-              Next {option} days
-            </Button>
-          ))}
-        </div>
-      </div>
-
       {/* Chart and right-side statistics */}
       <div className="mt-2 grid min-w-0 items-center gap-3 sm:grid-cols-[minmax(0,1fr)_110px]">
         <div className="min-w-0">
@@ -344,5 +300,37 @@ export function LoadForecast({
         ])}
       />
     </div>
+  );
+}
+
+export function LoadForecast({
+  days,
+}: {
+  days: Day[];
+}) {
+  return (
+    <ForecastRange
+      heading={
+        <div>
+          <h2
+            id="load-heading"
+            className="type-h3 font-semibold leading-tight text-ink"
+          >
+            Upcoming Reviews
+          </h2>
+
+          <p className="mt-1 text-xs text-ink-dim">
+            See how many flashcards are scheduled
+            for review.
+          </p>
+        </div>
+      }
+      sevenDays={
+        <ForecastChart days={days} range={7} />
+      }
+      thirtyDays={
+        <ForecastChart days={days} range={30} />
+      }
+    />
   );
 }
