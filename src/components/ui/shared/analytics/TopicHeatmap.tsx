@@ -11,8 +11,8 @@ const TONE_COLOR = {
   ink: 'var(--ink)',
 } as const;
 
-const HEAD = 'py-2 text-right type-label font-normal text-ink-dimmer';
-const CELL = 'py-2.5 text-right font-mono type-sm tnum';
+const HEAD = 'py-2 text-center type-label font-normal text-ink-dimmer';
+const CELL = 'py-2.5 text-center font-mono type-sm tnum';
 
 const TOPICS_PER_PAGE = 10;
 
@@ -100,7 +100,7 @@ if (topics.length === 0) {
         <caption className="sr-only">Topic mastery: cards, unseen cards, lapse rate, mastered share and mean ease per topic</caption>
         <thead>
           <tr className="border-b border-border">
-            <th scope="col" className={`${HEAD} text-left`}>Topic</th>
+            <th scope="col" className="py-2 pl-2.5 text-left type-label font-normal text-ink-dimmer">Topic</th>
             <th scope="col" className={HEAD}>Cards</th>
             <th scope="col" className={`${HEAD} hidden sm:table-cell`}>Unseen</th>
             <th scope="col" className={HEAD}>Lapse</th>
