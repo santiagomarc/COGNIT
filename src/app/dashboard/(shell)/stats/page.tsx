@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { Info } from 'lucide-react';
@@ -17,13 +18,21 @@ import {
   type AnalyticsSnapshot,
 } from '@/lib/analytics';
 
+import { readAnalyticsSnapshot } from '@/lib/analytics-rpc';
+import { heatmapMonthLabels } from '@/lib/heatmap-months';
 import { logger } from '@/lib/logger';
+import { getRequestTimeZone } from '@/lib/request-timezone';
+import { localDayKey } from '@/lib/timezone';
 
 import {
   getRequestClient,
   getRequestNow,
   getSessionUser,
 } from '@/lib/supabase/session';
+
+export const metadata: Metadata = {
+  title: 'Statistics - Cognit',
+};
 
 const WINDOW_DAYS = 90;
 
@@ -217,7 +226,7 @@ function LearningSnapshot({
       <div className="grid grid-cols-2 items-stretch @min-[900px]:grid-cols-[1.45fr_repeat(4,minmax(0,1fr))]">
 
         {/* Introduction panel */}
-        <div className="relative isolate col-span-2 flex min-w-0 flex-col justify-center overflow-hidden rounded-[var(--radius-lg)] bg-[#B7410E]/[0.045] py-3 pl-[38%] pr-3 @min-[900px]:col-span-1">
+        <div className="relative isolate col-span-2 flex min-w-0 flex-col justify-center overflow-hidden rounded-[var(--radius-lg)] bg-brand/[0.045] py-3 pl-[38%] pr-3 @min-[900px]:col-span-1">
 
           {/* Decorative connected-knowledge illustration */}
           <svg
@@ -504,40 +513,9 @@ function CompactActivityHeatmap({
     );
   }
 
-  const monthFormat =
-    new Intl.DateTimeFormat('en-US', {
-      month: 'short',
-      timeZone: 'UTC',
-    });
-
-  const monthLabels = weeks.map(
-    (week, index) => {
-      const first = week[0];
-
-      if (!first) return null;
-
-      const date = new Date(
-        `${first.date}T00:00:00Z`
-      );
-
-      const previous =
-        weeks[index - 1]?.[0];
-
-      if (index === 0 || !previous) {
-        return monthFormat.format(
-          new Date(`${actualStart}T00:00:00Z`)
-        );
-      }
-
-      const previousDate = new Date(
-        `${previous.date}T00:00:00Z`
-      );
-
-      return date.getUTCMonth() !==
-        previousDate.getUTCMonth()
-        ? monthFormat.format(date)
-        : null;
-    }
+  const monthLabels = heatmapMonthLabels(
+    weeks.map((week) => week[0].date),
+    actualStart
   );
 
   const gridStyle = {
@@ -746,11 +724,12 @@ export default async function StatsPage({
 
   const now = getRequestNow();
 
-  const { data, error } = await supabase.rpc(
-    'get_analytics_snapshot',
+  const { data, error, timeZone } = await readAnalyticsSnapshot(
+    supabase,
     {
-      p_now: now.toISOString(),
-      p_days: WINDOW_DAYS,
+      now: now.toISOString(),
+      days: WINDOW_DAYS,
+      timeZone: await getRequestTimeZone(),
     }
   );
 
@@ -818,7 +797,8 @@ export default async function StatsPage({
 
   const load = loadSeries(
     snapshot.load_30d,
-    now
+    now,
+    timeZone
   );
 
   const bands = intervalBands(snapshot);
@@ -833,8 +813,7 @@ export default async function StatsPage({
     0
   );
 
-  const todayIso =
-    now.toISOString().slice(0, 10);
+  const todayIso = localDayKey(now, timeZone);
 
   const atRiskHref =
     snapshot.totals.at_risk_deck_id
@@ -970,7 +949,7 @@ export default async function StatsPage({
             />
 
             <p className="text-xs text-ink-dimmer">
-              Analytics dates use UTC. Gaps in the
+              Analytics dates use {timeZone === 'UTC' ? 'UTC' : 'your time zone'}. Gaps in the
               performance chart indicate weeks without
               eligible review results.
             </p>

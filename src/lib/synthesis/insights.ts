@@ -5,6 +5,7 @@
  */
 
 import type { Confidence, DrillReadingRow, DrillVerdict, LinkCoverage, MisconceptionKind, SynthesisFormat, SynthesisReadings, WeakLinkRow } from '@/lib/synthesis/types';
+import { localDayKey, shiftDayKey } from '@/lib/timezone';
 
 export type AttemptForInsights = {
   drillId: string;
@@ -151,21 +152,20 @@ export function misconceptionCounts(attempts: AttemptForInsights[], since: Date)
 }
 
 /**
- * One point per day for the last `days` days (UTC), oldest first: how many
+ * One point per day for the last `days` days in `timeZone`, oldest first: how many
  * links were covered out of how many asked — the number a sparkline shows
  * climbing. Days without attempts are present with zeros so the line has a
  * fixed width.
  */
-export function dailyLinkSeries(attempts: AttemptForInsights[], now: Date, days = 30): DailyPoint[] {
+export function dailyLinkSeries(attempts: AttemptForInsights[], now: Date, days = 30, timeZone = 'UTC'): DailyPoint[] {
   const byDate = new Map<string, DailyPoint>();
-  const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - (days - 1)));
+  const start = shiftDayKey(localDayKey(now, timeZone), -(days - 1));
   for (let index = 0; index < days; index += 1) {
-    const day = new Date(start.getTime() + index * 86_400_000);
-    const date = day.toISOString().slice(0, 10);
+    const date = shiftDayKey(start, index);
     byDate.set(date, { date, attempts: 0, linksCovered: 0, linksTotal: 0 });
   }
   for (const attempt of attempts) {
-    const point = byDate.get(attempt.createdAt.slice(0, 10));
+    const point = byDate.get(localDayKey(new Date(attempt.createdAt), timeZone));
     if (!point) continue;
     point.attempts += 1;
     point.linksCovered += attempt.coverage.filter((entry) => entry.status === 'covered').length;

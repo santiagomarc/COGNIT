@@ -498,12 +498,8 @@ export default function LoginClient() {
                   <Button
                     type="submit"
                     variant="primary"
-                    className="w-full border-[#B7410E]! bg-[#B7410E]! text-white! transition-all! duration-200 hover:border-[#C44C15]! hover:bg-[#C44C15]! hover:shadow-[0_6px_18px_rgba(183,65,14,0.30)] disabled:border-zinc-300! disabled:bg-zinc-300! disabled:text-zinc-700! disabled:opacity-100! dark:disabled:border-zinc-700! dark:disabled:bg-zinc-700! dark:disabled:text-zinc-200!"
-                    disabled={
-                      isPending ||
-                      !email.trim() ||
-                      (mode !== 'forgot' && !password)
-                    }
+                    className="w-full border-brand! bg-brand! text-white! transition-all! duration-200 hover:border-brand-hover! hover:bg-brand-hover! hover:shadow-[0_6px_18px_color-mix(in_srgb,var(--brand)_30%,transparent)] disabled:border-zinc-300! disabled:bg-zinc-300! disabled:text-zinc-700! disabled:opacity-100! dark:disabled:border-zinc-700! dark:disabled:bg-zinc-700! dark:disabled:text-zinc-200!"
+                    disabled={isPending}
                   >
                     {isPending ? (
                       <>

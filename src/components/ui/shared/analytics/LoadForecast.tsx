@@ -105,190 +105,196 @@ function ForecastChart({
 
   return (
     <div>
-      {/* Chart and right-side statistics */}
-      <div className="mt-2 grid min-w-0 items-center gap-3 sm:grid-cols-[minmax(0,1fr)_110px]">
-        <div className="min-w-0">
-          <div
-            className={
-              range === 30
-                ? 'overflow-x-auto'
-                : 'overflow-hidden'
-            }
-            role="region"
-            aria-label={`${range}-day review forecast`}
-            tabIndex={range === 30 ? 0 : undefined}
-          >
-            <svg
-              viewBox={`0 0 ${W} ${H}`}
-              className="block h-auto w-full"
-              style={{
-                minWidth: range === 30 ? W : undefined,
-              }}
-              aria-hidden="true"
+      {/* Chart and right-side statistics. A chart of zeros says less than a sentence. */}
+      {total === 0 ? (
+        <p className="py-8 text-center text-sm text-ink-dim">
+          Nothing is scheduled in the next {range} days.
+        </p>
+      ) : (
+        <div className="mt-2 grid min-w-0 items-center gap-3 sm:grid-cols-[minmax(0,1fr)_110px]">
+          <div className="min-w-0">
+            <div
+              className={
+                range === 30
+                  ? 'overflow-x-auto'
+                  : 'overflow-hidden'
+              }
+              role="region"
+              aria-label={`${range}-day review forecast`}
+              tabIndex={range === 30 ? 0 : undefined}
             >
-              {ticks.map((tick) => (
-                <g key={tick}>
-                  <line
-                    x1={left}
-                    x2={W - right}
-                    y1={y(tick)}
-                    y2={y(tick)}
-                    stroke="var(--border-strong)"
-                    strokeWidth={0.7}
-                    strokeDasharray={
-                      tick === 0 ? undefined : '2 4'
-                    }
-                    opacity={tick === 0 ? 1 : 0.65}
-                  />
-
-                  <text
-                    x={left - 8}
-                    y={y(tick) + 3.5}
-                    textAnchor="end"
-                    fontSize={10}
-                    fill="var(--ink-dim)"
-                  >
-                    {tick}
-                  </text>
-                </g>
-              ))}
-
-              <text
-                transform="translate(11 72) rotate(-90)"
-                textAnchor="middle"
-                fontSize={10}
-                fill="var(--ink-dim)"
+              <svg
+                viewBox={`0 0 ${W} ${H}`}
+                className="block h-auto w-full"
+                style={{
+                  minWidth: range === 30 ? W : undefined,
+                }}
+                aria-hidden="true"
               >
-                Flashcards due
-              </text>
-
-              {visibleDays.map((day, index) => {
-                const isBusiest =
-                  day.date === busiest?.date;
-
-                return (
-                  <g key={day.date}>
-                    {/* Hover target */}
-                    <rect
-                      x={x(index) - step / 2}
-                      y={top}
-                      width={step}
-                      height={plotHeight}
-                      fill="transparent"
-                    >
-                      <title>
-                        {`${formatDate(day.date, true)}: ${day.cards} scheduled flashcards`}
-                      </title>
-                    </rect>
-
-                    {day.cards > 0 ? (
-                      <rect
-                        x={x(index) - barWidth / 2}
-                        y={y(day.cards)}
-                        width={barWidth}
-                        height={bottom - y(day.cards)}
-                        rx={3}
-                        fill={
-                          isBusiest
-                            ? 'var(--state-due)'
-                            : 'var(--ink-dimmer)'
-                        }
-                        opacity={
-                          isBusiest ? 1 : 0.62
-                        }
-                        pointerEvents="none"
-                      />
-                    ) : (
-                      <text
-                        x={x(index)}
-                        y={bottom - 5}
-                        textAnchor="middle"
-                        fontSize={10}
-                        fill="var(--ink-dimmer)"
-                        pointerEvents="none"
-                      >
-                        0
-                      </text>
-                    )}
+                {ticks.map((tick) => (
+                  <g key={tick}>
+                    <line
+                      x1={left}
+                      x2={W - right}
+                      y1={y(tick)}
+                      y2={y(tick)}
+                      stroke="var(--border-strong)"
+                      strokeWidth={0.7}
+                      strokeDasharray={
+                        tick === 0 ? undefined : '2 4'
+                      }
+                      opacity={tick === 0 ? 1 : 0.65}
+                    />
 
                     <text
-                      x={x(index)}
-                      y={bottom + 14}
-                      textAnchor="middle"
+                      x={left - 8}
+                      y={y(tick) + 3.5}
+                      textAnchor="end"
                       fontSize={10}
                       fill="var(--ink-dim)"
                     >
-                      {range === 7
-                        ? formatDate(day.date)
-                        : day.date.slice(8)}
+                      {tick}
                     </text>
+                  </g>
+                ))}
 
-                    {range === 30 &&
-                      (
-                        index === 0 ||
-                        day.date.slice(8) === '01'
-                      ) && (
+                <text
+                  transform="translate(11 72) rotate(-90)"
+                  textAnchor="middle"
+                  fontSize={10}
+                  fill="var(--ink-dim)"
+                >
+                  Flashcards due
+                </text>
+
+                {visibleDays.map((day, index) => {
+                  const isBusiest =
+                    day.date === busiest?.date;
+
+                  return (
+                    <g key={day.date}>
+                      {/* Hover target */}
+                      <rect
+                        x={x(index) - step / 2}
+                        y={top}
+                        width={step}
+                        height={plotHeight}
+                        fill="transparent"
+                      >
+                        <title>
+                          {`${formatDate(day.date, true)}: ${day.cards} scheduled flashcards`}
+                        </title>
+                      </rect>
+
+                      {day.cards > 0 ? (
+                        <rect
+                          x={x(index) - barWidth / 2}
+                          y={y(day.cards)}
+                          width={barWidth}
+                          height={bottom - y(day.cards)}
+                          rx={3}
+                          fill={
+                            isBusiest
+                              ? 'var(--state-due)'
+                              : 'var(--ink-dimmer)'
+                          }
+                          opacity={
+                            isBusiest ? 1 : 0.62
+                          }
+                          pointerEvents="none"
+                        />
+                      ) : (
                         <text
                           x={x(index)}
-                          y={bottom + 25}
+                          y={bottom - 5}
                           textAnchor="middle"
-                          fontSize={9}
-                          fill="var(--ink-dim)"
+                          fontSize={10}
+                          fill="var(--ink-dimmer)"
+                          pointerEvents="none"
                         >
-                          {formatDate(day.date).split(' ')[0]}
+                          0
                         </text>
                       )}
-                  </g>
-                );
-              })}
 
-              <text
-                x={left + plotWidth / 2}
-                y={H - 3}
-                textAnchor="middle"
-                fontSize={10}
-                fill="var(--ink-dim)"
-              >
-                Scheduled review date
-              </text>
-            </svg>
+                      <text
+                        x={x(index)}
+                        y={bottom + 14}
+                        textAnchor="middle"
+                        fontSize={10}
+                        fill="var(--ink-dim)"
+                      >
+                        {range === 7
+                          ? formatDate(day.date)
+                          : day.date.slice(8)}
+                      </text>
+
+                      {range === 30 &&
+                        (
+                          index === 0 ||
+                          day.date.slice(8) === '01'
+                        ) && (
+                          <text
+                            x={x(index)}
+                            y={bottom + 25}
+                            textAnchor="middle"
+                            fontSize={9}
+                            fill="var(--ink-dim)"
+                          >
+                            {formatDate(day.date).split(' ')[0]}
+                          </text>
+                        )}
+                    </g>
+                  );
+                })}
+
+                <text
+                  x={left + plotWidth / 2}
+                  y={H - 3}
+                  textAnchor="middle"
+                  fontSize={10}
+                  fill="var(--ink-dim)"
+                >
+                  Scheduled review date
+                </text>
+              </svg>
+            </div>
+          </div>
+
+          {/* Right-hand summary */}
+          <div
+            className="flex flex-wrap items-start gap-x-5 gap-y-2 border-t border-border pt-2 sm:flex-col sm:border-t-0 sm:border-l sm:py-2 sm:pl-3"
+            aria-live="polite"
+          >
+            <div>
+              <p className="text-xs text-ink-dim">
+                Total scheduled
+              </p>
+
+              <p className="mt-1 font-mono text-xl font-semibold leading-tight tnum text-ink">
+                {total} {total === 1 ? 'card' : 'cards'}
+              </p>
+            </div>
+
+            <div className="hidden h-px w-8 bg-[var(--border)] sm:block" />
+
+            <div>
+              <p className="text-xs text-ink-dim">
+                Busiest day
+              </p>
+
+              <p className="mt-1 font-sans text-sm font-semibold leading-tight text-ink">
+                {busiest
+                  ? formatDate(busiest.date, true)
+                  : 'None scheduled'}
+              </p>
+            </div>
           </div>
         </div>
-
-        {/* Right-hand summary */}
-        <div
-          className="flex flex-wrap items-start gap-x-5 gap-y-2 border-t border-border pt-2 sm:flex-col sm:border-t-0 sm:border-l sm:py-2 sm:pl-3"
-          aria-live="polite"
-        >
-          <div>
-            <p className="text-xs text-ink-dim">
-              Total scheduled
-            </p>
-
-            <p className="mt-1 font-mono text-xl font-semibold leading-tight tnum text-ink">
-              {total} {total === 1 ? 'card' : 'cards'}
-            </p>
-          </div>
-
-          <div className="hidden h-px w-8 bg-[var(--border)] sm:block" />
-
-          <div>
-            <p className="text-xs text-ink-dim">
-              Busiest day
-            </p>
-
-            <p className="mt-1 font-sans text-sm font-semibold leading-tight text-ink">
-              {busiest
-                ? formatDate(busiest.date, true)
-                : 'None scheduled'}
-            </p>
-          </div>
-        </div>
-      </div>
+      )}
 
       <p className="mt-1 text-xs text-ink-dimmer">
         Future reviews only; excludes today and overdue cards.
-        {range === 30 ? ' Scroll to view all dates.' : ''}
+        {range === 30 && total > 0 ? ' Scroll to view all dates.' : ''}
       </p>
 
       <ChartDataTable

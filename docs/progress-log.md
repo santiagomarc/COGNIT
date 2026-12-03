@@ -46,6 +46,50 @@ If you made a choice someone could question later, also add it to [decisions.md]
 
 ## Entries
 
+### 2026-12-03 · Yasmin · Catch-up pace, local days on Stats, PDF-first onboarding, shorter landing
+- **What:** (1) When the backlog takes three days or more, Today says a daily pace and how many days
+  it takes. (2) Stats and Synthesis Insights cut days in the user's zone once migration
+  `202612030900` is pushed; until then they keep using UTC. (3) "New deck, then upload" opens the
+  new deck with the PDF upload first. (4) The sign-in button is only disabled while submitting, so
+  an empty submit shows the field errors. (5) The landing page's Features no longer repeat How It
+  Works. (6) The burnt orange is one token, `--brand`. (7) The 01–03 step numbers on the landing
+  page are readable in dark mode (they failed axe's contrast rule on `main`). (8) The test that reads every
+  source file gets 30 s; it timed out on Windows. (9) `verify:deployment` also checks the two new
+  signatures from `202612030900`. (10) Migration `202612030910` adds the two missing foreign-key
+  indexes on `synthesis_questions` and revokes signed-out EXECUTE on `batch_grade_owned_cards`, so
+  assertions 14 and 19 return zero rows on a fresh replay.
+- **Why:** hundreds of due cards gave no way forward; UTC days turn over at 8 am in UTC+8; the PDF
+  path dropped the user on a form for typing cards; a dead button says nothing.
+- **Files:** `src/lib/{catch-up,analytics,analytics-rpc,rpc-fallback,dashboard-events}.ts`,
+  `src/lib/synthesis/{insights,insights-rpc,loaders}.ts`, `src/lib/database.types.ts`,
+  `supabase/migrations/{202612030900_local_day_analytics,202612030910_assertion_fixes}.sql`,
+  `scripts/verify-deployment.mjs`, `DueNowBand`, `CreateDeckModal`,
+  `AddContentPanel`, `AddContentBody`, `DashboardOnboarding`, `FeatureGrid`, `HowItWorks`,
+  `LoginClient`, `globals.css`, `docs/design-system.md`.
+- **Commit(s):** not committed yet.
+- **Owner pushes:** `202612030900` and `202612030910`, before this code is merged.
+- **Tests:** `tsc`, lint, unit tests, build and bundle budgets pass. All migrations replayed on a
+  local Postgres 16 with a stand-in `auth` schema (not the Supabase stack): the new signatures
+  return the same JSON as the old ones for `p_tz = 'UTC'`, and Asia/Manila days differ as expected.
+  Today, onboarding, add-content, sign-in and landing checked in a browser with sample data. A
+  fresh copy on Node 20 passes the CI `verify` steps (build run with stand-in fonts). The axe e2e
+  specs pass for landing and sign-in in both themes. Not checked: signed-in screens with real data,
+  signed-in e2e, creating a deck end to end.
+- **To do:** the owner runs `supabase db push` for `202612030900` and `202612030910`.
+
+### 2026-12-03 · Yasmin · Dark-mode, phone-width and reading fixes
+- **What:**
+  - "Add a deck" on Today is readable in dark mode (the light theme's face was applied to both).
+  - Stats no longer scrolls sideways on phones, and its activity grid no longer prints a month twice.
+  - A deck's Quiz-proven reading is *n*/*total* cards, so it can't be mistaken for Today's percentage over quizzed cards.
+  - The study header fits a phone.
+  - The landing header keeps Sign Up on the first row on phones; the demo grade keys use the study screen's colours.
+  - Stats has a page title and a shorter review button; Stats and Today say so in words when nothing is scheduled.
+- **Why:** Found while looking through the app at 375px, signed out and signed in.
+- **Files:** `globals.css`, `ChartDataTable.tsx`, `DeckRow.tsx`, `DeckGrid.tsx`, `DeckReadings.tsx`, `DueNowBand.tsx`, `FlashcardReviewClient.tsx`, `ElapsedTelemetry.tsx`, `HeroSection.tsx`, `FeatureGrid.tsx`, `HowItWorks.tsx`, `LoadForecast.tsx`, `MemoryStatus.tsx`, `heatmap-months.ts` (new, + test), `stats/page.tsx`, dashboard pages.
+- **Commit(s):** see `git log` (uncommitted when written).
+- **Tests:** `heatmap-months.test.ts` (3); tsc, lint, unit tests, build and bundle budgets. Landing, study header and the changed panels checked at 375px (header also 320/360) with mock data; the Today forecast and Stats heatmap were not rendered. **Not run signed in after the change.**
+
 ### 2026-11-25 · santiagomarc · CI pins the Supabase CLI
 - **What:** The `database` job installs Supabase CLI 3.4.0 instead of `latest`.
 - **Why:** Run 45538690949 (`f996868`) failed before testing anything: `latest` asks GitHub's API for the version, and that call was rate-limited. A pinned version downloads directly. 3.4.0 was the newest stable release when the previous run passed.

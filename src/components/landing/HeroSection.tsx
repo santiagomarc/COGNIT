@@ -69,7 +69,7 @@ export function LandingHeader() {
   }, []);
 
   const navLink =
-    'inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg px-3 py-2 font-mono text-sm font-medium text-ink-dim transition-colors duration-200 hover:bg-surface-raised hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]';
+    'inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg px-1 py-2 sm:px-3 font-mono text-sm font-medium text-ink-dim transition-colors duration-200 hover:bg-surface-raised hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]';
 
   return (
     <header
@@ -81,7 +81,7 @@ export function LandingHeader() {
     >
       <nav
         aria-label="Main navigation"
-        className="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 px-6 py-5 lg:grid-cols-[1fr_auto_auto] lg:gap-x-6"
+        className="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 px-6 py-3 lg:grid-cols-[1fr_auto_auto] lg:gap-x-6 lg:py-5"
       >
         {/* Original Cognit wordmark */}
         <div className="min-w-0 justify-self-start">
@@ -89,7 +89,7 @@ export function LandingHeader() {
         </div>
 
         {/* Navigation links */}
-        <div className="order-3 col-span-2 flex min-w-0 items-center gap-2 overflow-x-auto whitespace-nowrap lg:order-none lg:col-span-1 lg:col-start-2 lg:gap-4 lg:overflow-visible">
+        <div className="order-3 col-span-2 flex min-w-0 items-center justify-between gap-1 overflow-x-auto whitespace-nowrap lg:order-none lg:col-span-1 lg:col-start-2 lg:justify-end lg:gap-4 lg:overflow-visible">
 
           <a href="#how-it-works" className={navLink}>
             How It Works
@@ -101,26 +101,26 @@ export function LandingHeader() {
 
           <Link
             href="/login?mode=login"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg px-4 py-2 font-mono text-sm font-medium text-ink transition-colors duration-200 hover:bg-surface-raised hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg px-1 py-2 sm:px-4 font-mono text-sm font-medium text-ink transition-colors duration-200 hover:bg-surface-raised hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
             Sign In
           </Link>
 
+        </div>
+
+        {/* Sign Up and the theme toggle share the wordmark's row, so the main
+            action is never scrolled out of sight on a phone. */}
+        <div className="flex items-center gap-2 justify-self-end lg:col-start-3 lg:row-start-1 lg:gap-4">
           <Link
             href="/login?mode=signup"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-3 rounded-xl border border-[#B7410E] bg-[#B7410E] px-6 py-2 text-sm font-semibold text-white shadow-sm transition-colors duration-200 hover:border-[#C44C15] hover:bg-[#C44C15] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-3 whitespace-nowrap rounded-xl border border-brand bg-brand px-4 py-2 sm:px-6 text-sm font-semibold text-white shadow-sm transition-colors duration-200 hover:border-brand-hover hover:bg-brand-hover hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
             Sign Up
             <ArrowRight
-              className="h-4 w-4"
+              className="hidden h-4 w-4 sm:block"
               aria-hidden="true"
             />
           </Link>
-
-        </div>
-
-        {/* Existing theme toggle */}
-        <div className="justify-self-end lg:col-start-3 lg:row-start-1">
           <ThemeToggle />
         </div>
       </nav>
@@ -169,7 +169,7 @@ export function HeroSection() {
                 asChild
                 variant="primary"
                 size="lg"
-                className="w-full px-8 text-base sm:w-auto border-[#B7410E]! bg-[#B7410E]! text-white! hover:border-[#C44C15]! hover:bg-[#C44C15]!"
+                className="border-brand! bg-brand! text-white! hover:border-brand-hover! hover:bg-brand-hover! w-full px-8 text-base sm:w-auto"
               >
                 <Link href="/login?mode=signup">
                   <CtaBody

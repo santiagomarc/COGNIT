@@ -21,6 +21,8 @@ export type DeckRowData = {
   /** Mean SM-2 ease across the deck's cards; null when nothing is scheduled. */
   easeFactor: number | null;
   masteryPercentage: number;
+  /** Cards whose last quiz answer was correct. */
+  provenCards: number;
   assessedCards: number;
   lastQuizAt: string | null;
 };
@@ -152,9 +154,9 @@ export function DeckRow({ deck, rawTitle, onDeleteOptimistic, onDeleteRollback }
         <div className={DECK_COL.mastery}>
           <dt className="sr-only">Quiz-proven</dt>
           <dd className="flex items-center justify-end gap-2">
-            {/* 104 × 3px, track --border, fill --ink-dim. Quiz-proven is a
+            {/* 80 × 3px, track --border, fill --ink-dim. Quiz-proven is a
                 reading, so it stays ink: --state-mastered means SM-2 mastery. */}
-            <span aria-hidden="true" className="block h-[3px] w-[104px] overflow-hidden rounded-[1px] bg-border-strong">
+            <span aria-hidden="true" className="block h-[3px] w-[80px] overflow-hidden rounded-[1px] bg-border-strong">
               <span
                 className="block h-full"
                 style={{
@@ -163,8 +165,10 @@ export function DeckRow({ deck, rawTitle, onDeleteOptimistic, onDeleteRollback }
                 }}
               />
             </span>
-            <span className="w-10 text-right text-ink-dim">
-              {hasMastery ? `${deck.masteryPercentage}%` : '—'}
+            {/* A count over the deck's cards, not a percentage: Today's headline
+                percentage is over quizzed cards only, and the two read as one number. */}
+            <span className="w-16 text-right text-ink-dim">
+              {hasMastery ? `${deck.provenCards}/${deck.cardCount}` : '—'}
             </span>
           </dd>
         </div>

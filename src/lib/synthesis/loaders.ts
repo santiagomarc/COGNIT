@@ -541,7 +541,7 @@ export type SynthesisInsights = {
  */
 export async function loadSynthesisInsights(
   supabase: SupabaseServerClient,
-  input: { deckId: string; userId: string; now?: Date },
+  input: { deckId: string; userId: string; now?: Date; timeZone?: string },
 ): Promise<SynthesisInsights> {
   return (await loadSynthesisInsightsRpc(supabase, input)) ?? loadSynthesisInsightsNode(supabase, input);
 }
@@ -549,7 +549,7 @@ export async function loadSynthesisInsights(
 /** The bounded Node aggregation: the fallback, and the RPC's parity oracle. */
 export async function loadSynthesisInsightsNode(
   supabase: SupabaseServerClient,
-  input: { deckId: string; userId: string; now?: Date },
+  input: { deckId: string; userId: string; now?: Date; timeZone?: string },
 ): Promise<SynthesisInsights> {
   const now = input.now ?? new Date();
   const [drills, attemptRows] = await Promise.all([
@@ -601,7 +601,7 @@ export async function loadSynthesisInsightsNode(
     })),
     formatRates: formatSoundRates(attempts),
     misconceptions30d: misconceptionCounts(attempts, since30d),
-    daily: dailyLinkSeries(attempts, now),
+    daily: dailyLinkSeries(attempts, now, 30, input.timeZone),
   };
 }
 

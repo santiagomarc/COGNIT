@@ -22,7 +22,7 @@ export default async function HomePage() {
 
         <section
           id="features"
-          className="cv-auto scroll-mt-40 lg:scroll-mt-28"
+          className="cv-auto scroll-mt-32 lg:scroll-mt-28"
         >
           <FeatureGrid />
         </section>

@@ -47,6 +47,10 @@
   --color-state-streak: var(--state-streak);
   --color-state-neutral: var(--state-neutral);
 
+  /* The one hue that is not a state: the next step to take. */
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+
   /* Inherited shadcn names, re-pointed at the ramps above */
   --color-background: var(--bg);
   --color-foreground: var(--ink);
@@ -196,6 +200,10 @@
   --accent: #18181b;
   --accent-ink: #ffffff;
 
+  /* Burnt orange, the same in both themes. Written here and nowhere else. */
+  --brand: #B7410E;
+  --brand-hover: #C44C15;
+
   --elevate-flat: 0 1px 2px rgb(24 24 27 / 0.05);
   --elevate-1:    0 1px 3px rgb(24 24 27 / 0.08);
   --elevate-2:    0 8px 28px -8px rgb(24 24 27 / 0.16), 0 1px 3px rgb(24 24 27 / 0.06);
@@ -230,7 +238,7 @@
   --heat-ramp-1: #F6DDCF;
   --heat-ramp-2: #EBAE8D;
   --heat-ramp-3: #D97848;
-  --heat-ramp-4: #B7410E;
+  --heat-ramp-4: var(--brand);
 
   /* Ambient light. On a LIGHT ground, "light from above" means the periphery
      recedes; on dark it means the top glows. Same role, opposite
@@ -577,7 +585,7 @@
   background: radial-gradient(120% 95% at 50% 0%, rgb(255 255 255 / 0.1), transparent 70%);
 }
 .create-deck:is(:hover, :focus-visible) {
-  border-color: #B7410E;
+  border-color: var(--brand);
   background: #efede9;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.08),
@@ -592,6 +600,14 @@
 }
 .create-deck:is(:hover, :focus-visible)::after {
   opacity: 1;
+}
+/* The pale face above is the light theme's. Without these, dark mode painted the
+   same near-white under light ink and the title disappeared. */
+.dark .create-deck {
+  background: var(--surface);
+}
+.dark .create-deck:is(:hover, :focus-visible) {
+  background: var(--surface-raised);
 }
 .create-deck:active {
   transform: translateY(0);

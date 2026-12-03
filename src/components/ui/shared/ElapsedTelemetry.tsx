@@ -14,7 +14,7 @@ import { formatDuration } from '@/lib/session-clock';
  * Key it by `running` and `baseMs`, so each new running segment starts its
  * own count from the moment it began.
  */
-export function ElapsedTelemetry({ baseMs, running }: { baseMs: number; running: boolean }) {
+export function ElapsedTelemetry({ baseMs, running, className }: { baseMs: number; running: boolean; className?: string }) {
   const [segmentStart] = useState(() => Date.now());
   const [now, setNow] = useState(segmentStart);
 
@@ -25,5 +25,5 @@ export function ElapsedTelemetry({ baseMs, running }: { baseMs: number; running:
   }, [running]);
 
   const elapsed = baseMs + (running ? Math.max(0, now - segmentStart) : 0);
-  return <Telemetry label="Elapsed" value={formatDuration(elapsed)} />;
+  return <Telemetry label="Elapsed" value={formatDuration(elapsed)} className={className} />;
 }

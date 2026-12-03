@@ -485,6 +485,7 @@ export default async function Dashboard() {
                 return {
                   ...deck,
                   masteryPercentage,
+                  provenCards: mastery?.masteredCards ?? 0,
                   assessedCards: mastery?.assessedCards ?? 0,
                   lastQuizAt: mastery?.lastQuizAt ?? null,
                   dueCount: dueByDeck.get(deck.id) ?? 0,

@@ -22,6 +22,17 @@ const rpcPayload = {
 };
 
 describe('loadSynthesisInsightsRpc', () => {
+  it('asks for the user’s own days, and falls back to UTC while the migration is not pushed', async () => {
+    const supabase = createSupabaseMock({ rpcs: { get_synthesis_insights: { data: rpcPayload, error: null } } });
+    supabase.rpc.mockResolvedValueOnce({ data: null, error: { message: 'no function', code: 'PGRST202' } } as never);
+
+    const insights = await loadSynthesisInsightsRpc(supabase as never, { deckId: DECK, timeZone: 'Asia/Manila' });
+
+    expect(supabase.rpc).toHaveBeenNthCalledWith(1, 'get_synthesis_insights', { p_deck_id: DECK, p_tz: 'Asia/Manila' });
+    expect(supabase.rpc).toHaveBeenNthCalledWith(2, 'get_synthesis_insights', { p_deck_id: DECK });
+    expect(insights?.attemptCount).toBe(3);
+  });
+
   it('maps the RPC payload onto SynthesisInsights, dropping values the app no longer knows', async () => {
     const supabase = createSupabaseMock({ rpcs: { get_synthesis_insights: { data: rpcPayload, error: null } } });
     const now = new Date('2026-09-27T00:00:00Z');

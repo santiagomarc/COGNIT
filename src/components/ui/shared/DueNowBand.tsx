@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import { Button } from '@/components/ui/button';
+import { catchUp } from '@/lib/catch-up';
 import type { ForecastDay } from '@/lib/dashboard-forecast';
 import { pageShortcutBlocked } from '@/lib/hotkeys';
 
@@ -100,6 +101,8 @@ export function DueNowBand({
   const remaining = dueDecks.slice(NAMED_DECKS);
   const remainingDue = remaining.reduce((sum, deck) => sum + deck.dueCount, 0);
 
+  const backlog = catchUp(totalDue, chunkSize);
+
   const forecastTotal = forecastDays.reduce((sum, day) => sum + day.count, 0);
   const forecastPeak = Math.max(1, ...forecastDays.map((day) => day.count));
 
@@ -172,6 +175,12 @@ export function DueNowBand({
                 </>
               ) : null}
             </p>
+            {backlog ? (
+              <p className="mt-0.5 text-xs text-ink-dim">
+                At <span className="font-mono tnum text-ink">{backlog.pace}</span> a day, this backlog clears in about{' '}
+                <span className="font-mono tnum text-ink">{backlog.days}</span> days.
+              </p>
+            ) : null}
           </div>
         </div>
 
@@ -182,7 +191,7 @@ export function DueNowBand({
               asChild
               variant="primary"
               size="lg"
-              className="gap-2 max-sm:w-full border-[#B7410E] bg-[#B7410E] font-semibold text-white shadow-sm transition-[background-color,border-color,box-shadow] duration-200 hover:border-[#C44C15] hover:bg-[#C44C15] hover:text-white hover:shadow-md focus-visible:border-[#C44C15] focus-visible:bg-[#C44C15]"
+              className="gap-2 max-sm:w-full border-brand bg-brand font-semibold text-white shadow-sm transition-[background-color,border-color,box-shadow] duration-200 hover:border-brand-hover hover:bg-brand-hover hover:text-white hover:shadow-md focus-visible:border-brand-hover focus-visible:bg-brand-hover"
             >
               <Link href={sessionHref}>
                 {hasWork ? 'Start session' : 'Study ahead'}
@@ -215,37 +224,42 @@ export function DueNowBand({
                   Next 7 days · <span className="tnum text-ink">{forecastTotal}</span>{' '}
                   {forecastTotal === 1 ? 'card' : 'cards'}
                 </p>
-                <div className="mt-2 grid grid-flow-col auto-cols-fr items-end gap-2">
-                  {forecastDays.map((day) => {
-                    const heightPercent =
-                      day.count === 0 ? 0 : Math.max(6, (day.count / forecastPeak) * 100);
+                {/* Seven zeros under a large due count read as broken, so say it. */}
+                {forecastTotal === 0 ? (
+                  <p className="mt-2 text-sm text-ink-dim">Nothing else falls due this week.</p>
+                ) : (
+                  <div className="mt-2 grid grid-flow-col auto-cols-fr items-end gap-2">
+                    {forecastDays.map((day) => {
+                      const heightPercent =
+                        day.count === 0 ? 0 : Math.max(6, (day.count / forecastPeak) * 100);
 
-                    return (
-                      <div key={day.date} className="flex flex-col items-center gap-[5px]">
-                        <span className="font-mono type-sm leading-none tnum text-ink-dim" aria-hidden="true">
-                          {day.count}
-                        </span>
-                        {/* Capped width: a bar stretched across a seventh of the
-                            band stops reading as a bar and starts reading as a slab. */}
-                        <span
-                          className="flex h-[52px] w-full max-w-[30px] items-end"
-                          aria-hidden="true"
-                        >
-                          <span
-                            className="block w-full rounded-t-[3px] bg-ink-dim"
-                            style={{ height: `${heightPercent}%` }}
-                          />
-                        </span>
-                        <span className="type-label text-ink-dimmer">
-                          <span className="sr-only">
-                            {day.count} {day.count === 1 ? 'card' : 'cards'} on{' '}
+                      return (
+                        <div key={day.date} className="flex flex-col items-center gap-[5px]">
+                          <span className="font-mono type-sm leading-none tnum text-ink-dim" aria-hidden="true">
+                            {day.count}
                           </span>
-                          {WEEKDAY.format(new Date(`${day.date}T00:00:00Z`))}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
+                          {/* Capped width: a bar stretched across a seventh of the
+                              band stops reading as a bar and starts reading as a slab. */}
+                          <span
+                            className="flex h-[52px] w-full max-w-[30px] items-end"
+                            aria-hidden="true"
+                          >
+                            <span
+                              className="block w-full rounded-t-[3px] bg-ink-dim"
+                              style={{ height: `${heightPercent}%` }}
+                            />
+                          </span>
+                          <span className="type-label text-ink-dimmer">
+                            <span className="sr-only">
+                              {day.count} {day.count === 1 ? 'card' : 'cards'} on{' '}
+                            </span>
+                            {WEEKDAY.format(new Date(`${day.date}T00:00:00Z`))}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             ) : null}
 

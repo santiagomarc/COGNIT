@@ -315,7 +315,8 @@ type DeckDetailPageProps = {
  */
 export default async function DeckDetailPage({ params, searchParams }: DeckDetailPageProps) {
   const { deckId } = await params;
-  const activeTab = resolveDeckTab((await searchParams)?.tab);
+  const query = await searchParams;
+  const activeTab = resolveDeckTab(query?.tab);
 
   const [supabase, user] = await Promise.all([getRequestClient(), getSessionUser()]);
 
@@ -411,7 +412,7 @@ export default async function DeckDetailPage({ params, searchParams }: DeckDetai
           <div className="flex shrink-0 flex-wrap items-baseline gap-x-6 gap-y-3 lg:pb-1">
             <Telemetry label="Cards" value={totalCards} />
             <Telemetry label="Due" value={schedule.due} tone={schedule.due > 0 ? 'due' : 'ink'} />
-            <Telemetry label="Quiz-proven" value={`${masteryPercentage}%`} />
+            <Telemetry label="Quiz-proven" value={`${masteredCards}/${totalCards}`} />
             <Telemetry label="Last quiz" value={formatLastQuizAge(lastQuizAt)} />
           </div>
         </div>
@@ -421,7 +422,7 @@ export default async function DeckDetailPage({ params, searchParams }: DeckDetai
 
       {pendingDerivedCards > 0 ? <CardDataBackfill deckId={deckId} pending={pendingDerivedCards} /> : null}
 
-      <AddContentPanel deckId={deckId} hasCards={hasCards} />
+      <AddContentPanel deckId={deckId} hasCards={hasCards} pdfFirst={query?.add === 'pdf'} />
 
       {/* ═══ Overview ═══════════════════════════════════════════════════ */}
       {activeTab === 'overview' ? (

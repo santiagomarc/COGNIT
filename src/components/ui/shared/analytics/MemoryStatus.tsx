@@ -147,11 +147,11 @@ export function MemoryStatus({
                 asChild
                 variant="ghost"
                 size="sm"
-                className="mt-2 h-auto min-h-8 w-full justify-between gap-1 rounded-[10px] border border-[#B7410E]/15 bg-[#B7410E]/10 px-2 py-1.5 text-xs font-semibold text-[var(--state-due)] hover:border-[#B7410E] hover:bg-[#B7410E] hover:text-white"
+                className="mt-2 h-auto min-h-8 w-full justify-between gap-1 rounded-[10px] border border-brand/15 bg-brand/10 px-2 py-1.5 text-xs font-semibold text-[var(--state-due)] hover:border-brand hover:bg-brand hover:text-white"
               >
                 <Link href={recommendedHref}>
                   <span className="whitespace-normal leading-tight">
-                    Review recommended deck
+                    Review now
                   </span>
 
                   <ArrowRight

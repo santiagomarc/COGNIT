@@ -8,12 +8,14 @@ import { bulkImportCards } from '@/app/actions/card';
 import { STARTER_DECKS, STARTER_DECK_KEYS, type StarterDeckKey } from '@/lib/starter-decks';
 import { Button } from '@/components/ui/button';
 import { formatActionError } from '@/lib/ai-feedback';
-import { requestOpenCreateDeck } from '@/lib/dashboard-events';
+import { requestOpenCreateDeck, requestOpenCreateDeckForPdf } from '@/lib/dashboard-events';
 import { toast } from 'sonner';
 
 type DashboardOnboardingProps = {
   /** Defaults to asking CreateDeckModal to open via a named window event. */
   onCreateOwn?: () => void;
+  /** As `onCreateOwn`, for the path that goes on to upload a PDF. */
+  onUploadPdf?: () => void;
 };
 
 /**
@@ -24,6 +26,7 @@ type DashboardOnboardingProps = {
  */
 export function DashboardOnboarding({
   onCreateOwn = requestOpenCreateDeck,
+  onUploadPdf = requestOpenCreateDeckForPdf,
 }: DashboardOnboardingProps) {
   const router = useRouter();
   const [loadingKey, setLoadingKey] = useState<StarterDeckKey | null>(null);
@@ -124,7 +127,7 @@ export function DashboardOnboarding({
           body="Lecture slides, a chapter, your own notes. The cards get written for you."
           cost="about a minute"
         >
-          <Button type="button" size="sm" onClick={onCreateOwn}>
+          <Button type="button" size="sm" onClick={onUploadPdf}>
             New deck, then upload
           </Button>
         </OnboardingStep>

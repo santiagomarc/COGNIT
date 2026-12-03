@@ -94,10 +94,6 @@ export function DeckReadings({
                   <span className="font-mono text-xs tnum text-ink">{segment.count}</span>
                 </li>
               ))}
-              <li className="inline-flex items-center gap-2">
-                <span className="text-xs text-ink-dimmer">Proven in quiz</span>
-                <span className="font-mono text-xs tnum text-ink">{masteredCards}</span>
-              </li>
             </ul>
           </>
         ) : (
@@ -111,7 +107,7 @@ export function DeckReadings({
             <span className="type-label text-ink-dimmer">
               Quiz-proven
             </span>
-            <span className="font-mono text-xs tnum text-ink-dim">{masteryPercentage}%</span>
+            <span className="font-mono text-xs tnum text-ink-dim">{masteredCards} of {totalCards} cards</span>
           </div>
           <span
             aria-hidden="true"

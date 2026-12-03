@@ -18,7 +18,25 @@ function dispatch(name: string) {
   window.dispatchEvent(new CustomEvent(name));
 }
 
+/*
+ * What the next new deck is for. A module variable rather than event detail:
+ * the dialog is loaded on first use, so it is often not listening yet when the
+ * event that asked for it fires.
+ */
+let createDeckNext: 'pdf' | null = null;
+
+export function pendingCreateDeckNext() {
+  return createDeckNext;
+}
+
 export function requestOpenCreateDeck() {
+  createDeckNext = null;
+  dispatch(OPEN_CREATE_DECK_EVENT);
+}
+
+/** The same dialog, then the new deck opens ready for a PDF. */
+export function requestOpenCreateDeckForPdf() {
+  createDeckNext = 'pdf';
   dispatch(OPEN_CREATE_DECK_EVENT);
 }
 

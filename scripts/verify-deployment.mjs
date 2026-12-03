@@ -75,6 +75,9 @@ const RPCS = {
 const RPC_OVERLOADS = [
   ['get_study_activity_days', { p_user_id: DECK, p_tz: 'UTC' }],
   ['get_card_schedule_summary', { p_user_id: DECK, p_tz: 'UTC', p_days: 7 }],
+  // Local days on Stats and Insights (202612030900).
+  ['get_analytics_snapshot', { p_tz: 'UTC', p_now: new Date().toISOString(), p_days: 7 }],
+  ['get_synthesis_insights', { p_deck_id: DECK, p_tz: 'UTC' }],
 ];
 
 let missing = 0;

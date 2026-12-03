@@ -15,12 +15,12 @@ import { AddContentBody } from '@/components/ui/shared/AddContentBody';
  * (AddContentBody) loads the three surfaces only when the panel first opens
  * (performance plan PERF-13).
  */
-export function AddContentPanel({ deckId, hasCards }: { deckId: string; hasCards: boolean }) {
+export function AddContentPanel({ deckId, hasCards, pdfFirst = false }: { deckId: string; hasCards: boolean; pdfFirst?: boolean }) {
   return (
     <details
       id="add-content"
       className="surface group scroll-mt-24 border-dashed border-[var(--border-strong)] open:border-solid"
-      open={!hasCards}
+      open={!hasCards || pdfFirst}
     >
       <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3.5 outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] [&::-webkit-details-marker]:hidden">
         <span aria-hidden="true" className="relative block size-[15px] shrink-0">
@@ -41,7 +41,7 @@ export function AddContentPanel({ deckId, hasCards }: { deckId: string; hasCards
         </span>
       </summary>
 
-      <AddContentBody deckId={deckId} hasCards={hasCards} />
+      <AddContentBody deckId={deckId} hasCards={hasCards} pdfFirst={pdfFirst} />
     </details>
   );
 }

@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { motionTransitions } from '@/lib/motion-configs';
-import { OPEN_CREATE_DECK_EVENT } from '@/lib/dashboard-events';
+import { OPEN_CREATE_DECK_EVENT, pendingCreateDeckNext } from '@/lib/dashboard-events';
 import { opensCreateDeck } from '@/lib/shell-hotkeys';
 import { useModalDialog } from '@/lib/use-modal-dialog';
 import { toast } from 'sonner';
@@ -32,6 +32,7 @@ import { toast } from 'sonner';
 export function CreateDeckModal({ defaultOpen = false }: { defaultOpen?: boolean } = {}) {
   const router = useRouter();
   const [open, setOpen] = useState(defaultOpen);
+  const [next, setNext] = useState(pendingCreateDeckNext);
   const [isLoading, setIsLoading] = useState(false);
   const [fieldError, setFieldError] = useState<string | null>(null);
   const [draftTitle, setDraftTitle] = useState('');
@@ -57,7 +58,10 @@ export function CreateDeckModal({ defaultOpen = false }: { defaultOpen?: boolean
   });
 
   useEffect(() => {
-    const handleOpenRequest = () => setOpen(true);
+    const handleOpenRequest = () => {
+      setNext(pendingCreateDeckNext());
+      setOpen(true);
+    };
     window.addEventListener(OPEN_CREATE_DECK_EVENT, handleOpenRequest);
     return () => window.removeEventListener(OPEN_CREATE_DECK_EVENT, handleOpenRequest);
   }, []);
@@ -72,6 +76,7 @@ export function CreateDeckModal({ defaultOpen = false }: { defaultOpen?: boolean
       if (!opensCreateDeck(event)) return;
 
       event.preventDefault();
+      setNext(null);
       setOpen(true);
     };
 
@@ -109,7 +114,7 @@ export function CreateDeckModal({ defaultOpen = false }: { defaultOpen?: boolean
         setFieldError(null);
         // Opening the new deck is the confirmation; a toast on top said it twice (COPY-05).
         if (result?.deckId) {
-          router.push(`/dashboard/${result.deckId}`);
+          router.push(`/dashboard/${result.deckId}${next === 'pdf' ? '?add=pdf' : ''}`);
         } else {
           toast.success('Deck created');
         }
@@ -163,7 +168,7 @@ export function CreateDeckModal({ defaultOpen = false }: { defaultOpen?: boolean
                 New deck
               </p>
               <h2 id="create-deck-title" className="mt-2 text-base font-semibold tracking-[-.015em]">
-                Name it and start adding cards
+                {next === 'pdf' ? 'Name it, then choose your PDF' : 'Name it and start adding cards'}
               </h2>
 
               <form ref={formRef} action={handleSubmit} className="mt-5 space-y-4">

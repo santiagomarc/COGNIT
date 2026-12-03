@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { localDayKey, shiftDayKey } from '@/lib/timezone';
+
 /**
  * The Analytics Hub's data contract (improvement plan §4.1): the JSONB that
  * `get_analytics_snapshot` returns, parsed strictly so a shape change fails
@@ -108,15 +110,13 @@ export function recentRetention(weeks: RetentionWeek[], lastN: number): number |
   return passes / reviews;
 }
 
-/** Thirty consecutive UTC days from `from` (exclusive) with zero-filled counts. */
-export function loadSeries(load: AnalyticsSnapshot['load_30d'], from: Date): { date: string; cards: number; weekend: boolean }[] {
+/** Thirty consecutive days after `from`'s day in `timeZone`, with zero-filled counts. */
+export function loadSeries(load: AnalyticsSnapshot['load_30d'], from: Date, timeZone = 'UTC'): { date: string; cards: number; weekend: boolean }[] {
   const byDate = new Map(load.map((row) => [row.due_date, row.cards]));
-  const start = new Date(Date.UTC(from.getUTCFullYear(), from.getUTCMonth(), from.getUTCDate()));
+  const today = localDayKey(from, timeZone);
   return Array.from({ length: 30 }, (_, offset) => {
-    const day = new Date(start);
-    day.setUTCDate(day.getUTCDate() + offset + 1);
-    const iso = day.toISOString().slice(0, 10);
-    const weekday = day.getUTCDay();
+    const iso = shiftDayKey(today, offset + 1);
+    const weekday = new Date(`${iso}T00:00:00Z`).getUTCDay();
     return { date: iso, cards: byDate.get(iso) ?? 0, weekend: weekday === 0 || weekday === 6 };
   });
 }

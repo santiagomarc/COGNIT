@@ -188,5 +188,6 @@ describe('the service-role client stays in one place', () => {
     };
     walk(root);
     expect(importers).toEqual([path.join('app', 'actions', 'settings.ts')]);
-  });
+    // Reads every source file: past the 5 s default on a slow Windows disk.
+  }, 30_000);
 });

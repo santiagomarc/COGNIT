@@ -9,19 +9,19 @@ const steps = [
     number: '01',
     title: 'Upload or type your material',
     description:
-      'Upload a PDF, paste notes as Term – Definition, or write cards yourself.',
+      'Upload a PDF and Cognit writes cards from its text, paste notes as Term – Definition, or write cards yourself.',
   },
   {
     number: '02',
     title: 'AI generates the cards',
     description:
-      'Cognit reads your content, identifies the key concepts, and writes question-and-answer pairs you can edit before you study them.',
+      'Cognit reads your content, identifies the key concepts, and writes question-and-answer pairs you can edit, tag and quiz on.',
   },
   {
     number: '03',
     title: 'Master it with spaced repetition',
     description:
-      'The SM-2 algorithm schedules each card for the moment you are about to forget it. Every session pushes the next review further out.',
+      'Every grade moves the card along a real SM-2 interval, aimed at the moment you are about to forget it. The deck tells you what is due and when.',
   },
 ];
 
@@ -31,7 +31,7 @@ function StepPreview({ index }: { index: number }) {
       <div className="flex w-full items-center justify-center p-2">
         <div className="w-full max-w-[230px] rounded-lg border border-dashed border-[var(--border-control)] bg-[var(--surface)] p-3.5">
           <div className="flex items-center gap-2.5">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-[var(--surface-raised)] text-[#B7410E]">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-[var(--surface-raised)] text-brand">
               <ArrowUpFromLine className="size-4" />
             </span>
             <div className="min-w-0">
@@ -83,7 +83,7 @@ function StepPreview({ index }: { index: number }) {
             <span
               className={`relative z-[1] size-3.5 rounded-full border-2 ${
                 i === 1
-                  ? 'border-[#B7410E] bg-[#B7410E] ring-4 ring-[#B7410E]/15'
+                  ? 'border-brand bg-brand ring-4 ring-brand/15'
                   : 'border-[var(--border-control)] bg-[var(--surface)]'
               }`}
             />
@@ -101,7 +101,7 @@ export function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="scroll-mt-40 py-20 sm:py-24 lg:scroll-mt-28"
+      className="scroll-mt-32 py-20 sm:py-24 lg:scroll-mt-28"
     >
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-10 max-w-2xl sm:mb-12">
@@ -126,7 +126,7 @@ export function HowItWorks() {
             >
               <span
                 aria-hidden="true"
-                className="absolute right-5 top-4 font-serif type-display leading-none text-[#B7410E] opacity-70"
+                className="absolute right-5 top-4 font-serif type-display leading-none text-brand"
               >
                 {step.number}
               </span>

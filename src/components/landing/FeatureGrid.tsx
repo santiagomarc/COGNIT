@@ -1,29 +1,12 @@
 
-/* Six-card landing feature showcase. Visual previews are illustrative. */
+/* Landing feature showcase. Visual previews are illustrative. */
 
-import { FileText, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { RevealOnScroll } from '@/components/motion';
 import { Kbd } from '@/components/ui/Kbd';
 
+/* PDF import, card writing and SM-2 scheduling are told once, in How It Works above. */
 const features = [
-  {
-    stat: 'PDF',
-    title: 'Import anything',
-    description:
-      'Upload a PDF and Cognit writes cards from its text. Paste plain-text notes to import them as cards.',
-  },
-  {
-    stat: 'AI',
-    title: 'Cards written for you',
-    description:
-      'Dense source material becomes question-and-answer pairs you can edit, tag and quiz on.',
-  },
-  {
-    stat: 'SM-2',
-    title: 'Scheduled, not guessed',
-    description:
-      'Every grade moves the card along a real interval. The deck tells you what is due and when.',
-  },
   {
     stat: '4',
     title: 'Grades, on the home row',
@@ -34,7 +17,7 @@ const features = [
     stat: '2',
     title: 'Themes, both first-class',
     description:
-      'A true-neutral light and dark theme. Colour appears only where it reports scheduler state.',
+      'A true-neutral light and dark theme. Colour marks scheduler state, and one burnt orange marks the next step.',
   },
   {
     stat: '⌘K',
@@ -46,82 +29,11 @@ const features = [
 
 function FeaturePreview({ index }: { index: number }) {
   if (index === 0) {
-    return (
-      <div className="w-full max-w-[300px] px-2">
-        <div className="relative mx-auto mb-5 max-w-[215px]">
-          <div className="absolute inset-0 translate-x-2 -translate-y-1.5 rotate-[-3deg] rounded-md border border-[var(--border-strong)] bg-[var(--surface-raised)]" />
-          <div className="relative flex items-center gap-2.5 rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-3 shadow-sm">
-            <FileText className="size-4 shrink-0 text-[#B7410E]" />
-            <div className="min-w-0">
-              <p className="truncate text-xs font-semibold text-ink">
-                Lecture_08.pdf
-              </p>
-              <p className="mt-1 font-mono type-cap text-ink-dimmer">
-                PDF study material
-              </p>
-            </div>
-          </div>
-        </div>
-        <p className="font-mono type-cap text-ink-dim">
-          Generating study cards…
-        </p>
-        <div className="mt-2 h-1 overflow-hidden rounded-full bg-[var(--border)]">
-          <div className="h-full w-[68%] rounded-full bg-[#B7410E]" />
-        </div>
-      </div>
-    );
-  }
-
-  if (index === 1) {
-    return (
-      <div className="relative h-[135px] w-full max-w-[305px]">
-        <div className="absolute inset-x-9 top-2 h-[100px] rotate-[-4deg] rounded-lg border border-[var(--border-strong)] bg-[var(--surface-raised)]" />
-        <div className="absolute inset-x-6 top-4 h-[100px] rotate-[3deg] rounded-lg border border-[var(--border-strong)] bg-[var(--surface)]" />
-        <div className="absolute inset-x-2 top-7 flex h-[100px] flex-col justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 shadow-sm">
-          <p className="type-label text-ink-dimmer">
-            Automata Theory · Sample card
-          </p>
-          <p className="mt-2 font-serif type-display-sm leading-[1.05] text-ink">
-            What makes a language regular?
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  if (index === 2) {
-    return (
-      <div className="w-full max-w-[255px]">
-        <div className="relative grid grid-cols-4 gap-1">
-          <div className="absolute left-[12%] right-[12%] top-[30px] h-px bg-[var(--border-strong)]" />
-          {['Now', '3d', '8d', '21d'].map((day, i) => (
-            <div key={day} className="relative flex flex-col items-center gap-2.5">
-              <span className="font-mono type-cap text-ink-dim">
-                {day}
-              </span>
-              <span
-                className={`relative z-[1] size-3.5 rounded-full border-2 ${
-                  i === 1
-                    ? 'border-[#B7410E] bg-[#B7410E] ring-4 ring-[#B7410E]/15'
-                    : 'border-[var(--border-control)] bg-[var(--surface)]'
-                }`}
-              />
-            </div>
-          ))}
-        </div>
-        <p className="mt-5 text-center font-mono type-cap text-ink-dimmer">
-          Illustrative review intervals
-        </p>
-      </div>
-    );
-  }
-
-  if (index === 3) {
     const grades = [
       { key: '1', name: 'Again', time: '1m', color: 'var(--state-lapsed)' },
-      { key: '2', name: 'Hard', time: '10m', color: 'var(--state-learning)' },
+      { key: '2', name: 'Hard', time: '10m', color: 'var(--state-due)' },
       { key: '3', name: 'Good', time: '4d', color: 'var(--state-mastered)' },
-      { key: '4', name: 'Easy', time: '9d', color: 'var(--state-due)' },
+      { key: '4', name: 'Easy', time: '9d', color: 'var(--state-neutral)' },
     ];
 
     return (
@@ -141,7 +53,7 @@ function FeaturePreview({ index }: { index: number }) {
     );
   }
 
-  if (index === 4) {
+  if (index === 1) {
     return (
       <div className="grid w-full max-w-[255px] grid-cols-2 gap-2">
         <div className="rounded-lg border border-[#e4e4e7] bg-[#fbfbfc] p-2.5 text-[#18181b] shadow-sm">
@@ -194,26 +106,19 @@ export function FeatureGrid() {
               Features
             </p>
             <h2 className="mt-3 font-serif type-display-lg leading-[1.08] tracking-[-0.02em] text-balance text-ink">
-              Everything you need to{' '}
-              <em className="font-normal">ace every exam</em>
+              Made for the{' '}
+              <em className="font-normal">daily review</em>
             </h2>
           </div>
           <p className="max-w-xs leading-relaxed text-ink-dim lg:pb-1">
-            Built for serious students who want real results.
+            Quick to grade, easy to read, no mouse needed.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {features.map((feature, i) => {
-            const isWide = i === 5;
-            const span =
-              i < 2
-                ? 'lg:col-span-3 lg:min-h-[340px]'
-                : isWide
-                  ? 'sm:col-span-2 lg:col-span-6'
-                  : i === 4
-                    ? 'sm:col-span-2 lg:col-span-2 lg:min-h-[300px]'
-                    : 'lg:col-span-2 lg:min-h-[300px]';
+            const isWide = i === features.length - 1;
+            const span = isWide ? 'sm:col-span-2' : 'lg:min-h-[300px]';
 
             return (
               <RevealOnScroll
@@ -226,7 +131,7 @@ export function FeatureGrid() {
                 </span>
 
                 {isWide ? (
-                  <div className="grid gap-5 pt-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-8 lg:pt-0">
+                  <div className="grid gap-5 pt-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-8">
                     <div>
                       <h3 className="font-serif type-display-sm leading-tight tracking-[-0.02em] text-ink">
                         {feature.title}
@@ -246,9 +151,7 @@ export function FeatureGrid() {
                   <>
                     <div
                       aria-hidden="true"
-                      className={`well mb-5 mt-7 flex items-center justify-center overflow-hidden p-3 ${
-                        i < 2 ? 'min-h-[155px]' : 'min-h-[130px]'
-                      }`}
+                      className="well mb-5 mt-7 flex min-h-[130px] items-center justify-center overflow-hidden p-3"
                     >
                       <FeaturePreview index={i} />
                     </div>

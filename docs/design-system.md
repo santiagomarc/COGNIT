@@ -60,6 +60,10 @@ The accent is white (dark theme) / near-black (light theme). Hue is reserved *ex
 card state: due, learning, mastered, lapsed, streak. If a colour on screen does not encode a fact
 about the user's memory, it is a bug.
 
+One exception: `--brand` (`#B7410E`, hover `--brand-hover` `#C44C15`, the same in both themes) marks
+the next step to take, on the landing page, sign-in and each screen's main call to action. Use the
+token (`bg-brand`, `border-brand`, `text-brand`), never the hex, and never to report a state.
+
 **3. Density is the aesthetic.**
 14px base, tabular numerals, deck rows instead of deck tiles. A user with eight decks should see
 eight decks. Whitespace is spent on the study canvas — where one question sits alone — and nowhere else.
@@ -964,7 +968,8 @@ Non-negotiable. Verify before calling any UI task done.
 | **New** | never studied | none |
 | **Learning** | in the learning or relearning steps (interval < 1 day) | `--state-learning` |
 | **Mastered** | SM-2 interval ≥ 21 days | `--state-mastered` |
-| **Quiz-proven** | the card's last quiz answer was correct | none |
+| **Catch-up pace** | three sessions a day (at most 60 cards, never less than one session) and the days today's due count takes at that rate; shown from three days up. Cards falling due later are not counted | none |
+| **Quiz-proven** | the card's last quiz answer was correct. A deck shows it as *n*/*total* cards; Today's percentage is over quizzed cards only | none |
 | **Ease** | the deck's mean SM-2 ease factor, unstudied cards included (they start at 2.5) | none |
 | **Retention** | share of the last 30 days' reviews of seen cards graded Good or Easy (Stats only) | none |
 | **Recalled** | this session's Good + Easy, as "*n* of *m*" | none |

@@ -918,10 +918,12 @@ export type Database = {
           oldest_call_at: string
         }[]
       }
-      get_analytics_snapshot: {
-        Args: { p_days?: number; p_now?: string }
-        Returns: Json
-      }
+      get_analytics_snapshot:
+        | { Args: { p_days?: number; p_now?: string }; Returns: Json }
+        | {
+            Args: { p_days?: number; p_now?: string; p_tz: string }
+            Returns: Json
+          }
       get_card_schedule_summary:
         | {
             Args: { p_days?: number; p_now?: string; p_user_id: string }
@@ -1016,10 +1018,12 @@ export type Database = {
               review_count: number
             }[]
           }
-      get_synthesis_insights: {
-        Args: { p_deck_id: string; p_now?: string }
-        Returns: Json
-      }
+      get_synthesis_insights:
+        | { Args: { p_deck_id: string; p_now?: string }; Returns: Json }
+        | {
+            Args: { p_deck_id: string; p_now?: string; p_tz: string }
+            Returns: Json
+          }
       get_weakest_concepts: {
         Args: {
           p_deck_id?: string

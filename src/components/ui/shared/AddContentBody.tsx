@@ -20,8 +20,8 @@ const PDFUploadZone = dynamic(() => loadPdfUpload().then((mod) => mod.PDFUploadZ
  * the server as before. Their code is prefetched once the browser is idle, so
  * opening the panel doesn't wait on the network.
  */
-export function AddContentBody({ deckId, hasCards }: { deckId: string; hasCards: boolean }) {
-  const [opened, setOpened] = useState(!hasCards);
+export function AddContentBody({ deckId, hasCards, pdfFirst = false }: { deckId: string; hasCards: boolean; pdfFirst?: boolean }) {
+  const [opened, setOpened] = useState(!hasCards || pdfFirst);
   const anchorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -59,8 +59,10 @@ export function AddContentBody({ deckId, hasCards }: { deckId: string; hasCards:
             <BulkImportModal deckId={deckId} />
           </div>
 
-          <AddCardForm deckId={deckId} />
-          <PDFUploadZone deckId={deckId} />
+          {/* Someone who came to upload a PDF finds the upload first; keys keep each surface's state if the order changes. */}
+          {(pdfFirst ? ['pdf', 'card'] : ['card', 'pdf']).map((surface) =>
+            surface === 'pdf' ? <PDFUploadZone key={surface} deckId={deckId} /> : <AddCardForm key={surface} deckId={deckId} />
+          )}
         </div>
       ) : null}
     </div>

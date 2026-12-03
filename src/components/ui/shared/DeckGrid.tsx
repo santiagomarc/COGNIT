@@ -16,6 +16,7 @@ type DeckWithCount = {
   updated_at: string;
   cards: { count: number }[];
   masteryPercentage: number;
+  provenCards: number;
   assessedCards: number;
   lastQuizAt: string | null;
   dueCount: number;
@@ -212,6 +213,7 @@ export function DeckGrid({ decks }: DeckGridProps) {
               dueDrillCount: deck.dueDrillCount,
               easeFactor: deck.easeFactor,
               masteryPercentage: deck.masteryPercentage,
+              provenCards: deck.provenCards,
               assessedCards: deck.assessedCards,
               lastQuizAt: deck.lastQuizAt,
             };
@@ -276,7 +278,7 @@ function DeckListKey() {
           <div className="max-lg:hidden">
             <dt className="inline font-medium text-ink">Quiz-proven: </dt>
             <dd className="inline">
-              the share of all the deck’s cards whose last quiz answer was correct. Cards not quizzed yet count against it.
+              cards whose last quiz answer was correct, out of all the deck’s cards. Cards not quizzed yet count in the total.
             </dd>
           </div>
         </dl>

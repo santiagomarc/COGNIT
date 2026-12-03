@@ -33,7 +33,7 @@ export function ForecastRange({
               onClick={() => setRange(option)}
               className={
                 range === option
-                  ? 'min-h-7 rounded-[8px] border border-[#B7410E]/15 bg-[#B7410E]/10 px-2.5 py-1.5 text-xs font-semibold leading-none text-[var(--state-due)]'
+                  ? 'min-h-7 rounded-[8px] border border-brand/15 bg-brand/10 px-2.5 py-1.5 text-xs font-semibold leading-none text-[var(--state-due)]'
                   : 'min-h-7 rounded-[8px] border border-border px-2.5 py-1.5 text-xs font-medium leading-none text-ink-dim hover:text-ink'
               }
             >

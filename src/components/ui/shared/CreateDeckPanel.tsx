@@ -63,7 +63,7 @@ export function CreateDeckPanel({ deckCount }: { deckCount: number }) {
       </span>
 
       <span className="mt-auto flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-3">
-        <span className="inline-flex h-[40px] items-center gap-2 rounded-[var(--radius-sm)] border border-[#B7410E] bg-[#B7410E] px-4 text-sm font-semibold text-white shadow-sm transition-[background-color,border-color,box-shadow] duration-200 ease-out group-hover:border-[#C44C15] group-hover:bg-[#C44C15] group-hover:shadow-md group-focus-visible:border-[#C44C15] group-focus-visible:bg-[#C44C15] group-focus-visible:shadow-md pointer-coarse:h-[44px]">
+        <span className="inline-flex h-[40px] items-center gap-2 rounded-[var(--radius-sm)] border border-brand bg-brand px-4 text-sm font-semibold text-white shadow-sm transition-[background-color,border-color,box-shadow] duration-200 ease-out group-hover:border-brand-hover group-hover:bg-brand-hover group-hover:shadow-md group-focus-visible:border-brand-hover group-focus-visible:bg-brand-hover group-focus-visible:shadow-md pointer-coarse:h-[44px]">
           Create deck
         </span>
         <span className="type-label text-ink-dimmer transition-colors duration-[120ms] group-hover:text-ink-dim">

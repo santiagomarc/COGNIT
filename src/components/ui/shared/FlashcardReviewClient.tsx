@@ -95,6 +95,8 @@ const GRADE_ORDER: StudyGrade[] = ['again', 'hard', 'good', 'easy'];
  */
 const COMMIT_FLASH_MS = 120;
 
+const STACK_ON_PHONE = 'max-sm:flex-col max-sm:items-center max-sm:gap-0.5';
+
 function isStudyGrade(value: unknown): value is StudyGrade {
   return value === 'again' || value === 'hard' || value === 'good' || value === 'easy';
 }
@@ -1053,7 +1055,7 @@ export function FlashcardReviewClient({
               the card count and clock. Deck and ease are reference, not
               controls, so they wait for the room (and the deck is named in the
               pause overlay). */}
-          <div className="flex items-center justify-between gap-x-4 gap-y-3 sm:flex-wrap">
+          <div className="flex items-center justify-between gap-x-2 gap-y-3 sm:flex-wrap sm:gap-x-4">
             <Button
               type="button"
               variant="ghost"
@@ -1066,7 +1068,7 @@ export function FlashcardReviewClient({
               <span className="hidden sm:inline">{pendingGrades > 0 ? 'Saving…' : 'Save & exit'}</span>
             </Button>
 
-            <div className="flex items-center gap-x-4 sm:flex-wrap sm:gap-x-6 sm:gap-y-2">
+            <div className="flex min-w-0 flex-wrap items-center justify-end gap-x-1.5 sm:gap-x-6 sm:gap-y-2">
               {/* The deck name is prose, so it stays in the sans face — mono is
                   for the numbers a user reads as data (§3.2). */}
               <div className="hidden items-baseline gap-2 sm:flex">
@@ -1078,12 +1080,15 @@ export function FlashcardReviewClient({
                 </span>
               </div>
 
+              {/* Label over value on phones: side by side, the row ran off the
+                  screen and took the pause keycap with it. */}
               <Telemetry
                 label="Card"
                 value={`${Math.min(index + 1, sessionCards.length)}/${sessionCards.length}`}
+                className={STACK_ON_PHONE}
               />
               <Telemetry label="Ease" value={active ? active.ease_factor.toFixed(2) : '—'} className="hidden sm:flex" />
-              <ElapsedTelemetry key={`${clockRunning ? 'run' : 'stop'}:${sessionDuration}`} baseMs={sessionDuration} running={clockRunning} />
+              <ElapsedTelemetry key={`${clockRunning ? 'run' : 'stop'}:${sessionDuration}`} baseMs={sessionDuration} running={clockRunning} className={STACK_ON_PHONE} />
 
               {/* The keycap is bound to the control it triggers, never listed
                   in a footer strip (§7.3), and never hidden responsively. */}

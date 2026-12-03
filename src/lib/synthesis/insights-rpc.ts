@@ -2,6 +2,7 @@ import 'server-only';
 import { z } from 'zod';
 import type { createClient } from '@/lib/supabase/server';
 import { logger } from '@/lib/logger';
+import { isMissingFunction } from '@/lib/rpc-fallback';
 import type { SynthesisInsights } from '@/lib/synthesis/loaders';
 import { MISCONCEPTION_KINDS, isDrillVerdict, isSynthesisFormat, type MisconceptionKind } from '@/lib/synthesis/types';
 
@@ -36,12 +37,20 @@ const insightsSchema = z.object({
  */
 export async function loadSynthesisInsightsRpc(
   supabase: SupabaseServerClient,
-  input: { deckId: string; now?: Date },
+  input: { deckId: string; now?: Date; timeZone?: string },
 ): Promise<SynthesisInsights | null> {
-  const { data, error } = await supabase.rpc('get_synthesis_insights', {
+  const args = {
     p_deck_id: input.deckId,
     ...(input.now ? { p_now: input.now.toISOString() } : {}),
-  });
+  };
+  const read = () => supabase.rpc('get_synthesis_insights', args);
+  let response =
+    input.timeZone && input.timeZone !== 'UTC'
+      ? await supabase.rpc('get_synthesis_insights', { ...args, p_tz: input.timeZone })
+      : await read();
+  // Migration 202612030900 not pushed yet: UTC days, as before.
+  if (isMissingFunction(response.error)) response = await read();
+  const { data, error } = response;
   if (error) {
     logger.warn('synthesis', 'get_synthesis_insights failed', { message: error.message });
     return null;

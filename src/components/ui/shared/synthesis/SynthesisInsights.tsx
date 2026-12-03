@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { cache } from 'react';
+import { getRequestTimeZone } from '@/lib/request-timezone';
 import { getRequestClient, getSessionUser } from '@/lib/supabase/session';
 import { Button } from '@/components/ui/button';
 import { StateTick } from '@/components/ui/shared/StateTick';
@@ -18,7 +19,7 @@ const LABEL = 'type-label text-ink-dimmer';
 const loadForCurrentUser = cache(async (deckId: string): Promise<SynthesisInsights | null> => {
   const [supabase, user] = await Promise.all([getRequestClient(), getSessionUser()]);
   if (!user) return null;
-  return loadSynthesisInsights(supabase, { deckId, userId: user.id });
+  return loadSynthesisInsights(supabase, { deckId, userId: user.id, timeZone: await getRequestTimeZone() });
 });
 
 /**
