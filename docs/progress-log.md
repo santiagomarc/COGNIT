@@ -54,8 +54,9 @@ If you made a choice someone could question later, also add it to [decisions.md]
   sentence for an all-zero forecast (8 lines once whitespace is ignored). None of Francine's layout
   was reverted. Pushed three migrations to production, database first (D-DATA-4):
   `202611130900_revoke_anon_rpcs` (on `main` since 2026-11-13 but never pushed),
-  `202612030900_local_day_analytics` and `202612030910_assertion_fixes`. Deleted the merged branches
-  `ui/cognit-ui-improvements` (equal to `main`) and `yasmin/ui-fixes`.
+  `202612030900_local_day_analytics` and `202612030910_assertion_fixes`. The branches
+  `ui/cognit-ui-improvements`, `yasmin/ui-fixes` and `feat/phase-1`…`3` are fully contained in `main`
+  and can be deleted.
 - **Why:** Francine pushed straight to `main` while Yasmin's PR waited for the owner's `db push`.
   The PR asked not to be merged until the migrations were applied.
 - **Files:** `docs/progress-log.md` (this entry, Francine's entry below, Yasmin's entries marked
