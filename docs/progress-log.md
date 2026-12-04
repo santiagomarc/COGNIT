@@ -19,32 +19,62 @@ If you made a choice someone could question later, also add it to [decisions.md]
 
 ---
 
-## Current status (2026-11-09)
+## Current status (2026-12-04)
 
 **Health:**
 - `main` is green in CI (`verify` and `database` jobs).
-- 727 unit tests in 82 files. `tsc`, lint and build are clean.
+- 778 unit tests in 95 files. `tsc`, lint and build are clean.
 - Production: https://cognit-nine.vercel.app
 
 **Open items:**
 | Item | Owner | Notes |
 |---|---|---|
 | `CRON_SECRET` not set in Vercel Production | owner | `GET /api/keep-alive` returns 500, so nothing stops the free-tier Supabase project from pausing. Set it, redeploy, and re-enable the cron-job.org job. The check is that an unauthenticated request returns 401. |
-| Migrations possibly not pushed | owner | `202610150900`, `202610160900`, `202610180900` (maybe `202610020900`). Check with `supabase migration list --linked`. |
 | AUTH-02 (ES256 signing keys) | owner | [runbooks/auth-es256.md](runbooks/auth-es256.md) |
 | E2E with a signed-in account | anyone | `npm run e2e` needs `LOAD_TEST_EMAIL` / `LOAD_TEST_PASSWORD` in `.env.local` |
 
 **Next up** (from the queue in [plans/uiux-plan.md](plans/uiux-plan.md), "Where to continue"):
 1. Finish U1: run `npm run build && npm run e2e` with a test account, and fix what the
    signed-in specs find.
-2. ~~UX-06: local day~~ code done; **owner pushes `202611100900`, then runs `npm run db:types`** (see the entry below).
+2. ~~UX-06: local day~~ done; `202611100900` is applied.
 3. ~~IA-04: Cards-tab filter~~ done (see the entry below; needs a manual check with real data).
 4. ~~COPY-02 / COPY-06 / IA-02~~ done as a relabel (see the entry below); the plan's Retention and Mastered redefinitions are not built.
-5. ~~Revoke `anon` EXECUTE on the RPCs~~ migration written (see the entry below); **owner pushes `202611130900`**.
+5. ~~Revoke `anon` EXECUTE on the RPCs~~ done; `202611130900` was pushed 2026-12-04. Every local migration is now applied (`supabase migration list --linked`).
 
 ---
 
 ## Entries
+
+### 2026-12-04 · santiagomarc · One `main`: Francine's Stats redesign + Yasmin's PR #1, migrations pushed
+- **What:** Brought everyone's work onto one `main`. Francine's seven commits (`5ad6186`…`bfdf3fe`)
+  were already on `main`. Yasmin's PR #1 (`yasmin/ui-fixes`, one commit, `c1db09c`) was branched from
+  `bfdf3fe`, so it fast-forwarded with **no git conflicts**. Yasmin's commit deliberately edits some
+  of Francine's new Stats files: the snapshot switches from UTC days to local days, `#B7410E`
+  becomes the `--brand` token, month labels move to `heatmap-months.ts`, and `LoadForecast` gets a
+  sentence for an all-zero forecast (8 lines once whitespace is ignored). None of Francine's layout
+  was reverted. Pushed three migrations to production, database first (D-DATA-4):
+  `202611130900_revoke_anon_rpcs` (on `main` since 2026-11-13 but never pushed),
+  `202612030900_local_day_analytics` and `202612030910_assertion_fixes`. Deleted the merged branches
+  `ui/cognit-ui-improvements` (equal to `main`) and `yasmin/ui-fixes`.
+- **Why:** Francine pushed straight to `main` while Yasmin's PR waited for the owner's `db push`.
+  The PR asked not to be merged until the migrations were applied.
+- **Files:** `docs/progress-log.md` (this entry, Francine's entry below, Yasmin's entries marked
+  done). No code changed in this step.
+- **Commit(s):** `c1db09c` (fast-forward) and this docs commit.
+- **Tests:**
+  - On `c1db09c`: `tsc`, lint + contrast, 778 unit tests (95 files), `npm run build` and the bundle
+    budgets (all routes within budget) all pass.
+  - Before the push: `scripts/sqlcheck.mjs` passes on all three, and `db push --dry-run` lists
+    exactly those three.
+  - After the push: `migration list` shows them applied. `npm run verify:deployment` reports every
+    RPC present and guarded: signed-out callers now get "permission denied", and
+    `list_public_decks` (Explore) still answers.
+  - The 19 checks in `production-assertions.sql`, run read-only against production: 14 (FK indexes)
+    and 19 (signed-out EXECUTE) return zero rows. 3 lists only pgvector/pg_trgm functions, because
+    the check doesn't skip extension functions; none are ours.
+  - Types generated from the live schema (CLI 3.4.0, with CI's normalisation) match Yasmin's
+    `database.types.ts` exactly.
+  - Not run: signed-in e2e.
 
 ### 2026-12-03 · Yasmin · Catch-up pace, local days on Stats, PDF-first onboarding, shorter landing
 - **What:** (1) When the backlog takes three days or more, Today says a daily pace and how many days
@@ -66,8 +96,8 @@ If you made a choice someone could question later, also add it to [decisions.md]
   `scripts/verify-deployment.mjs`, `DueNowBand`, `CreateDeckModal`,
   `AddContentPanel`, `AddContentBody`, `DashboardOnboarding`, `FeatureGrid`, `HowItWorks`,
   `LoginClient`, `globals.css`, `docs/design-system.md`.
-- **Commit(s):** not committed yet.
-- **Owner pushes:** `202612030900` and `202612030910`, before this code is merged.
+- **Commit(s):** `c1db09c` (PR #1, fast-forwarded into `main` 2026-12-04).
+- **Owner pushes:** `202612030900` and `202612030910`: pushed 2026-12-04, before the merge.
 - **Tests:** `tsc`, lint, unit tests, build and bundle budgets pass. All migrations replayed on a
   local Postgres 16 with a stand-in `auth` schema (not the Supabase stack): the new signatures
   return the same JSON as the old ones for `p_tz = 'UTC'`, and Asia/Manila days differ as expected.
@@ -75,7 +105,7 @@ If you made a choice someone could question later, also add it to [decisions.md]
   fresh copy on Node 20 passes the CI `verify` steps (build run with stand-in fonts). The axe e2e
   specs pass for landing and sign-in in both themes. Not checked: signed-in screens with real data,
   signed-in e2e, creating a deck end to end.
-- **To do:** the owner runs `supabase db push` for `202612030900` and `202612030910`.
+- **To do:** none. The owner pushed `202612030900` and `202612030910` on 2026-12-04.
 
 ### 2026-12-03 · Yasmin · Dark-mode, phone-width and reading fixes
 - **What:**
@@ -87,8 +117,29 @@ If you made a choice someone could question later, also add it to [decisions.md]
   - Stats has a page title and a shorter review button; Stats and Today say so in words when nothing is scheduled.
 - **Why:** Found while looking through the app at 375px, signed out and signed in.
 - **Files:** `globals.css`, `ChartDataTable.tsx`, `DeckRow.tsx`, `DeckGrid.tsx`, `DeckReadings.tsx`, `DueNowBand.tsx`, `FlashcardReviewClient.tsx`, `ElapsedTelemetry.tsx`, `HeroSection.tsx`, `FeatureGrid.tsx`, `HowItWorks.tsx`, `LoadForecast.tsx`, `MemoryStatus.tsx`, `heatmap-months.ts` (new, + test), `stats/page.tsx`, dashboard pages.
-- **Commit(s):** see `git log` (uncommitted when written).
+- **Commit(s):** `c1db09c` (same commit as the entry above).
 - **Tests:** `heatmap-months.test.ts` (3); tsc, lint, unit tests, build and bundle budgets. Landing, study header and the changed panels checked at 375px (header also 320/360) with mock data; the Today forecast and Stats heatmap were not rendered. **Not run signed in after the change.**
+
+### 2026-11-29 · Francine (logged by santiagomarc) · Statistics page redesign and Topic Mastery paging
+- **What:** Statistics is rebuilt in three sections: *Your Learning*, *Study Activity* and
+  *Learning Performance*. Two new panels, `FlashcardProgress` (cards by interval band) and
+  `MemoryStatus`. `RetentionTrend` and `LoadForecast` are redrawn, and the forecast gets a range
+  picker, `ForecastRange` (the page's only client component). The Topic Mastery table pages on the
+  server through `?page=` instead of with a client pager, and its columns are realigned. `topicTone`
+  moved to `src/lib/topic-tone.ts` (still re-exported from `@/lib/analytics`), so client code can use
+  it without pulling in zod. Earlier, `cb1aeae` adjusted Today's panels, the activity colours and some
+  `globals.css` tokens. `0ef8abc` moved Stats' text sizes onto the `type-*` scale.
+- **Why:** Items 20–26 of her own UI review (phases 3 and 4). The old Stats page was hard to read,
+  and the topic list didn't page.
+- **Files:** `src/app/dashboard/(shell)/stats/page.tsx`,
+  `src/components/ui/shared/analytics/{FlashcardProgress,MemoryStatus,ForecastRange,LoadForecast,RetentionTrend,TopicHeatmap}.tsx`,
+  `src/lib/{analytics,topic-tone}.ts`, `globals.css`, `DueNowBand`, `SignalPanel`,
+  `CreateDeckPanel`, `src/app/layout.tsx`.
+- **Commit(s):** `5ad6186`, `cb1aeae`, `516325f`, `456d508`, `4295d1e`, `0ef8abc`, `bfdf3fe`, pushed
+  straight to `main` between 2026-11-25 and 11-29.
+- **Tests:** CI is green on `bfdf3fe` (verify, database). `bfdf3fe` brought the Stats route back under
+  its 185 kB budget. No new unit tests. `5ad6186` (message ".") only adds a `@ts-ignore` above the
+  `globals.css` import in `layout.tsx`.
 
 ### 2026-11-25 · santiagomarc · CI pins the Supabase CLI
 - **What:** The `database` job installs Supabase CLI 3.4.0 instead of `latest`.
